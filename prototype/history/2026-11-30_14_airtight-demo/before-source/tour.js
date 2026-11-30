@@ -1,0 +1,359 @@
+/* Guided review for Relay Tax. A reviewer-only layer, kept apart from the product:
+   it only loads its panel when the URL has ?tour=N, and it styles itself distinctly (tour.css).
+   Each step sets a scenario (?s=), a route (#…), a spotlight target and a short narration. */
+(() => {
+  // Each card names the problem the step solves, then how Relay solves it. No statistics on the cards.
+  const STEPS = [
+    { s: 'new',
+      h: 'accounts',
+      t: '.tg-banner--info',
+      chapter: 'The problem',
+      title: 'Nobody owns the 11 months',
+      problem: 'Owners hire a CPA to file once a year. For the other 11 months, nobody tells them what to set aside or when to pay.',
+      solution: 'Relay watches the Tax account all year and tells the owner whether they’re on track.' },
+    { s: 'new',
+      h: 'tax',
+      t: '.found',
+      chapter: 'New user',
+      title: 'Value before setup',
+      problem: 'Setup screens ask for work before they show anything useful, so owners leave.',
+      solution: 'Relay leads with what it already found: 3 IRS payments this year. A minute of setup now feels worth it.' },
+    { s: 'new',
+      h: 'tax/setup',
+      t: '.tg-page-layout__content .tg-card',
+      chapter: 'New user',
+      title: 'Setup takes a minute',
+      problem: 'Working out a safe quarterly payment usually means a spreadsheet or a call to the CPA.',
+      solution: 'One number from last year’s return and two checks. Relay sets the IRS safe-harbor target.',
+      try: 'Press Start, then Upload return.' },
+    { s: 'firstyear',
+      h: 'tax',
+      t: '.hero',
+      chapter: 'New user',
+      title: 'When the rule doesn’t apply',
+      problem: 'In a first year there’s no prior return, so the safe-harbor rule can’t set a target.',
+      solution: 'Relay says so plainly, hands the target to the CPA and keeps the reminders running.' },
+    { s: 'short',
+      h: 'tax',
+      t: '.hero',
+      chapter: 'Returning user',
+      title: 'Am I covered?',
+      problem: 'Owners don’t know if they’ve saved enough until the bill arrives.',
+      solution: 'The gap leads the page, $6,150 of $7,800, with one action to close it.',
+      do: '[data-topup]',
+      doLabel: 'Open the transfer' },
+    { s: 'short',
+      h: 'tax',
+      t: '.hero__source',
+      chapter: 'Trust',
+      title: 'Every number shows its source',
+      problem: 'A number from a bank is easy to doubt, and owners won’t act on what they don’t trust.',
+      solution: '“Why this number” shows how the target was set and every change since, including the CPA’s.',
+      do: '[data-history]',
+      doLabel: 'Open the history' },
+    { s: 'short',
+      h: 'tax',
+      t: '.hero__actions',
+      chapter: 'Returning user',
+      title: 'Paying, step by step',
+      problem: 'Paying the IRS means a separate site, the right form and the right tax year. Mistakes are easy.',
+      solution: 'Relay moves the money into Tax, then lists exactly what to enter on IRS Direct Pay.',
+      do: '[data-pay="q"]',
+      doLabel: 'See how to pay' },
+    { s: 'short',
+      h: 'tax',
+      t: 'section:has(.stepper)',
+      chapter: 'Returning user',
+      title: 'Payments are found, not uploaded',
+      problem: 'Owners lose track of which quarters they paid and dig for confirmations at tax time.',
+      solution: 'When USATAXPYMT posts, Relay marks the quarter paid. Nothing to upload.' },
+    { s: 'short',
+      h: 'tax',
+      t: '.bell',
+      chapter: 'Returning user',
+      title: 'Relay does the remembering',
+      problem: 'Four due dates a year, at uneven intervals, are easy to miss.',
+      solution: 'Relay reminds 14 and 3 days ahead, when Tax runs short, and when a payment posts.',
+      do: '[data-notif]',
+      doLabel: 'Open notifications' },
+    { s: 'short',
+      h: 'tax',
+      t: 'section:has(.range)',
+      chapter: 'AI, carefully',
+      title: 'AI explains, rules compute',
+      problem: 'Paying the safe-harbor target avoids penalties but can still leave a big bill in April.',
+      solution: 'Relay estimates April as a range, marked as AI, and offers a way to save more now. Penalty protection never depends on it.',
+      do: '[data-setaside="0.22"]',
+      doLabel: 'Save more' },
+    { s: 'cantcover',
+      h: 'tax',
+      t: '.hero__actions',
+      chapter: 'Hard moments',
+      title: 'When the money isn’t there',
+      problem: 'Sometimes the money isn’t there, and owners avoid the problem until it gets worse.',
+      solution: 'Pay what you can now, see what paying the rest later costs, or ask the CPA. No credit upsell.',
+      do: '[data-options]',
+      doLabel: 'See the options' },
+    { s: 'short',
+      h: 'tax/books',
+      t: '.q-card',
+      chapter: 'Getting ready',
+      title: 'One question at a time',
+      problem: 'CPAs chase owners in March with spreadsheets of unexplained transactions.',
+      solution: 'Relay asks only what it can’t tell, one question at a time, as the year goes.',
+      do: '[data-answer]',
+      doLabel: 'Answer one' },
+    { s: 'short',
+      h: 'tax/1099',
+      t: '.needs-1099',
+      chapter: 'Getting ready',
+      title: '1099s, already sorted',
+      problem: 'Owners don’t know which payees count as contractors, or how to reach them for a W-9.',
+      solution: 'Relay builds the list from payments, spots duplicates, lets the owner add anyone paid elsewhere, and emails each contractor a secure W-9 link.',
+      do: '[data-w9]',
+      doLabel: 'Request the W-9' },
+    { s: 'short',
+      h: 'tax/documents',
+      t: '.space-panel',
+      chapter: 'Shared space',
+      title: 'One place for the work',
+      problem: 'Collecting documents is the slowest part of a CPA’s job, done over email and attachments.',
+      solution: 'Tax · Documents holds the package as Relay builds it. The CPA’s requests arrive with a due date, an Upload button, and Can’t provide for when the owner doesn’t have it.',
+      do: '[data-upload-req]',
+      doLabel: 'Answer a request' },
+    { s: 'short',
+      h: 'tax/conversation',
+      t: '.chat-card',
+      chapter: 'Shared space',
+      title: 'Questions sit next to the numbers',
+      problem: 'Tax questions get lost in email threads, away from the numbers they’re about.',
+      solution: 'One conversation with the CPA, next to the documents she already sees.' },
+    { s: 'nocpa',
+      h: 'tax/find',
+      t: '.grid-3',
+      chapter: 'No CPA yet',
+      title: 'No CPA? Find one',
+      problem: 'Owners without a CPA don’t know where to find one or what it costs.',
+      solution: 'Partner firms with fees shown. Request intros; nothing is shared until the owner chooses.',
+      do: '[data-intro]',
+      doLabel: 'Request an intro' },
+    { s: 'april',
+      h: 'tax',
+      t: '.split',
+      chapter: 'Closing the year',
+      title: 'Two payments, one day',
+      problem: 'In April, last year’s balance and this year’s first payment fall on the same day. One gets missed.',
+      solution: 'Relay shows both against the Tax account, so both get paid.' },
+    { s: 'year2',
+      h: 'tax',
+      t: '.hero',
+      chapter: 'Year 2',
+      title: 'Nothing to set up again',
+      problem: 'Most tools make owners set everything up again each year.',
+      solution: 'Next year’s target comes from the return just filed. Nothing to redo.' },
+    { s: 'cpanew',
+      h: 'portal',
+      t: '.tg-banner--info',
+      chapter: 'The CPA',
+      title: 'The CPA joins by invite',
+      problem: 'CPAs worry that a bank’s tax tools will compete with them or overstep.',
+      solution: 'Maya joins by invite, sees exactly what she can do, and can never move money.',
+      do: '[data-accept]',
+      doLabel: 'Accept the invite' },
+    { s: 'short',
+      h: 'portal',
+      t: '.clients-card',
+      chapter: 'The CPA',
+      title: 'Every client at once',
+      problem: 'Firms can’t see which clients are behind until those clients arrive unprepared.',
+      solution: 'One list shows who’s short and whose package lags, with reminders in bulk.' },
+    { s: 'short',
+      h: 'portal/ortiz',
+      t: '.kpis',
+      chapter: 'The CPA',
+      title: 'Status first, then the work',
+      problem: 'CPAs piece together a client’s status from statements and emails.',
+      solution: 'Set aside, target and outlook sit at the top. Changing the target updates the owner’s page.',
+      do: '[data-cpatarget]',
+      doLabel: 'Change the target' },
+    { s: 'short',
+      h: 'portal/ortiz/documents',
+      t: '.space-panel, [role=tabpanel]',
+      chapter: 'The CPA',
+      title: 'The CPA asks, the owner adds',
+      problem: 'When a CPA needs a document, it means another email. When the wrong file comes back, another one.',
+      solution: 'Maya requests it with a due date. Each upload lands for her to accept or send back with a note.',
+      do: '[data-reqpanel="r2"]',
+      doLabel: 'Review an upload' },
+    { s: 'short',
+      h: 'tax',
+      t: null,
+      chapter: 'Wrap up',
+      title: 'Relay does the year. Your CPA signs.',
+      problem: 'Small business taxes go wrong in the 11 months between filings.',
+      solution: 'Relay carries the work between filings, so the CPA reviews and signs. Next: 6–8 interviews to test whether owners act on a bank-shown target.',
+      last: true },
+  ];
+
+  const params = new URLSearchParams(location.search);
+  // Without ?tour: an invitation, not an auto-start. A DS ContextMessage with its pulse dot sits at the
+  // bottom right; "Not now" folds it to a small resume card for the session. Start opens step 1.
+  if (!params.has('tour')) { launcher(); return; }
+  let i = Math.max(0, Math.min(STEPS.length - 1, (parseInt(params.get('tour'), 10) || 1) - 1));
+  let min = false;
+  try { min = sessionStorage.getItem('tourMin') === '1'; } catch { min = false; }
+
+  const urlFor = n => { const st = STEPS[n], p = new URLSearchParams(location.search); p.set('s', st.s); p.set('tour', n + 1); return `${location.pathname}?${p.toString()}#${st.h}`; };
+  const cur = () => STEPS[i];
+  // land on the right scenario and route for this step
+  if (params.get('s') !== cur().s) { location.replace(urlFor(i)); return; }
+  if (location.hash.slice(1) !== cur().h) history.replaceState(null, '', urlFor(i));
+
+  const el = document.createElement('aside');
+  el.className = 'tour'; el.setAttribute('aria-label', 'Guided review'); el.setAttribute('role', 'dialog');
+  document.body.append(el);
+
+  function go(n) {
+    if (n < 0 || n >= STEPS.length) return;
+    const same = STEPS[n].s === cur().s;
+    i = n;
+    if (!same) { location.href = urlFor(n); return; }
+    history.replaceState(null, '', urlFor(n));
+    if (location.hash.slice(1) !== STEPS[n].h || true) window.dispatchEvent(new HashChangeEvent('hashchange'));
+    draw(); setTimeout(spot, 120);
+  }
+  function setMin(v) { min = v; try { sessionStorage.setItem('tourMin', v ? '1' : '0'); } catch {} draw(); spot(); }
+  function exit() { try { sessionStorage.removeItem('tourMin'); sessionStorage.setItem('tourLauncher', 'min'); } catch {} const p = new URLSearchParams(location.search); p.delete('tour'); location.href = `${location.pathname}?${p.toString()}${location.hash}`; }
+
+  // The panel is Telegraph's ContextMessage (inverse onboarding callout): context Badge, label-lg title,
+  // body-md description, xs actions (tertiary-inverse + secondary). Only its anchoring is replaced by fixed placement.
+  function draw() {
+    const st = cur(), n = STEPS.length;
+    const close = `<div class="tg-context-message__close"><button class="tg-icon-button tg-icon-button--tertiary-inverse tg-icon-button--xs" aria-label="Exit guided review" data-t="exit"><i class="ph ph-x"></i></button></div>`;
+    if (min) { el.className = 'tour tour--min'; el.innerHTML = `<div class="tg-context-message tg-context-message--auto"><div class="tg-context-message__header"><div class="tg-context-message__heading"><span class="tg-context-message__title">Guided review · ${i + 1} of ${n}</span></div><div class="tg-context-message__actions">${'<button class="tg-button tg-button--secondary tg-button--xs" data-t="open"><span class="tg-button__body"><span class="tg-button__content"><span class="tg-button__label">Resume</span></span></span></button>'}</div></div></div>`; return; }
+    el.className = 'tour';
+    const b = (label, k, v = 'tertiary-inverse', dis = '') => `<button class="tg-button tg-button--${v} tg-button--xs" data-t="${k}" ${dis}><span class="tg-button__body"><span class="tg-button__content"><span class="tg-button__label">${label}</span></span></span></button>`;
+    el.innerHTML = `<div class="tg-context-message tg-context-message--md" role="dialog" aria-label="Guided review" data-state="open">
+      <div class="tg-context-message__body">
+        <div class="tg-context-message__header">
+          <div class="tg-context-message__heading">
+            <div class="tg-context-message__context"><span class="tg-badge tg-badge--success">Step ${i + 1} of ${n} · ${st.chapter}</span></div>
+            <span class="tg-context-message__title">${st.title}</span>
+          </div>${close}
+        </div>
+        <div class="tg-context-message__main">
+          <p class="tg-context-message__description tour__ps"><b class="tour__label">Problem</b>${st.problem}</p>
+          <p class="tg-context-message__description tour__ps"><b class="tour__label">Solution</b>${st.solution}</p>
+          ${st.try ? `<p class="tg-context-message__description tour__why"><b>Try:</b> ${st.try}</p>` : ''}
+          <div class="tg-context-message__actions">
+            ${b('Back', 'prev', 'tertiary-inverse', i === 0 ? 'disabled' : '')}${b('Minimise', 'min')}
+            ${st.do ? b(st.doLabel, 'do') : ''}
+            ${st.last ? b('Explore freely', 'exit', 'secondary') : b('Next', 'next', 'secondary')}
+          </div>
+        </div>
+      </div></div>`;
+  }
+
+  // spotlight: a separate overlay ring tracked over the target,
+  // so it never borrows the product's own strokes or colours.
+  // overlay carries no text: just an outline and a soft dim, so nothing covers what it points at
+  const ring = document.createElement('div');
+  ring.className = 'tour-ring'; ring.setAttribute('aria-hidden', 'true');
+  document.body.append(ring);
+  let raf;
+  function spot() {
+    clearTimeout(raf);
+    raf = setTimeout(() => {
+      document.querySelectorAll('.tour-spot').forEach(n => n.classList.remove('tour-spot'));
+      const sel = cur().t; if (!sel || min) return;
+      const t = document.querySelector(sel); if (!t) return;
+      t.classList.add('tour-spot');
+      if (!spot.scrolled) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); spot.scrolled = true; }
+      setTimeout(place, 450);
+    }, 0);
+  }
+  function track() {
+    const t = document.querySelector('.tour-spot'), overlay = document.querySelector('#layer .tg-side-panel, #layer .tg-modal');
+    const show = t && !min && !overlay;
+    ring.classList.toggle('is-on', !!show);
+    if (show) {
+      const r = t.getBoundingClientRect(), pad = 8;
+      Object.assign(ring.style, { left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px` });
+    }
+  }
+  // timer + scroll/resize instead of a requestAnimationFrame loop, so the highlight keeps up even where
+  // the browser throttles animation frames (embedded viewers, background tabs)
+  setInterval(track, 80);
+  document.addEventListener('scroll', track, true);
+  window.addEventListener('resize', track);
+  track();
+  // keep the panel off whatever it is pointing at: flip to the top when they overlap
+  function place() {
+    const POS = ['', 'tour--top', 'tour--left', 'tour--left tour--top'];
+    el.classList.remove('tour--top', 'tour--left');
+    const t = document.querySelector('.tour-spot'), layerOpen = document.querySelector('#layer .tg-side-panel, #layer .tg-modal');
+    if (min) return;
+    if (layerOpen) { el.classList.add('tour--left'); return; }
+    if (!t) return;
+    const a = t.getBoundingClientRect(), hit = () => { const b = el.getBoundingClientRect(); return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom); };
+    for (const p of POS) { el.classList.remove('tour--top', 'tour--left'); if (p) el.classList.add(...p.split(' ')); if (!hit()) return; }
+    el.classList.remove('tour--top', 'tour--left');
+  }
+  window.addEventListener('resize', () => place());
+  new MutationObserver(() => { const want = cur().t && document.querySelector(cur().t); if (want && !want.classList.contains('tour-spot')) spot(); }).observe(document.getElementById('app'), { childList: true, subtree: true });
+  new MutationObserver(() => setTimeout(place, 50)).observe(document.getElementById('layer'), { childList: true });
+
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-t]'); if (!b) return;
+    const k = b.dataset.t;
+    if (k === 'next') { spot.scrolled = false; go(i + 1); }
+    if (k === 'prev') { spot.scrolled = false; go(i - 1); }
+    if (k === 'min') setMin(true);
+    if (k === 'open') setMin(false);
+    if (k === 'exit') exit();
+    if (k === 'do') { const t = document.querySelector(cur().do); if (t) t.click(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target.closest?.('input, textarea, select')) return;
+    if (document.querySelector('#layer .tg-modal, #layer .tg-side-panel')) return;
+    if (e.key === 'ArrowRight') { spot.scrolled = false; go(i + 1); }
+    if (e.key === 'ArrowLeft') { spot.scrolled = false; go(i - 1); }
+    if (e.key === 'Escape') setMin(!min);
+  });
+
+  draw(); setTimeout(spot, 200);
+
+  function launcher() {
+    const startUrl = () => { const p = new URLSearchParams(location.search); p.set('tour', '1'); p.delete('s'); return `${location.pathname}?${p.toString()}`; };
+    let state; try { state = sessionStorage.getItem('tourLauncher'); } catch { state = null; }
+    const box = document.createElement('aside');
+    box.className = 'tour tour-launch'; box.setAttribute('aria-label', 'Guided review');
+    document.body.append(box);
+    const b = (label, k, v) => `<button class="tg-button tg-button--${v} tg-button--xs" data-l="${k}"><span class="tg-button__body"><span class="tg-button__content"><span class="tg-button__label">${label}</span></span></span></button>`;
+    const paint = () => {
+      box.innerHTML = state === 'min'
+        ? `<div class="tg-context-message tg-context-message--auto"><div class="tg-context-message__header"><div class="tg-context-message__heading"><span class="tg-context-message__title">Guided review · 7 min</span></div><div class="tg-context-message__actions">${b('Start', 'start', 'secondary')}</div></div></div>`
+        : `<div class="tg-context-message tg-context-message--sm" role="dialog" aria-label="Guided review" data-state="open">
+            <span class="tg-context-message__pulse" aria-hidden="true"></span>
+            <div class="tg-context-message__body">
+              <div class="tg-context-message__header">
+                <div class="tg-context-message__heading">
+                  <div class="tg-context-message__context"><span class="tg-badge tg-badge--success">For reviewers</span></div>
+                  <span class="tg-context-message__title">Take the guided review</span>
+                </div>
+                <div class="tg-context-message__close"><button class="tg-icon-button tg-icon-button--tertiary-inverse tg-icon-button--xs" aria-label="Not now" data-l="later"><i class="ph ph-x"></i></button></div>
+              </div>
+              <div class="tg-context-message__main">
+                <p class="tg-context-message__description">${STEPS.length} short steps through an owner’s tax year and the CPA’s side. About 7 minutes.</p>
+                <div class="tg-context-message__actions">${b('Not now', 'later', 'tertiary-inverse')}${b('Start', 'start', 'secondary')}</div>
+              </div>
+            </div></div>`;
+    };
+    box.addEventListener('click', e => {
+      const k = e.target.closest('[data-l]')?.dataset.l; if (!k) return;
+      if (k === 'start') { try { sessionStorage.removeItem('tourLauncher'); } catch {} location.href = startUrl(); }
+      if (k === 'later') { state = 'min'; try { sessionStorage.setItem('tourLauncher', 'min'); } catch {} paint(); }
+    });
+    paint();
+  }
+})();

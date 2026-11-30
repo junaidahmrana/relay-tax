@@ -1,0 +1,47 @@
+/* Guided review layer. Deliberately distinct from the product (inverse surface) so reviewers
+   never mistake it for Relay UI. Telegraph tokens only. Loaded with ?tour=N. */
+.tour { position: fixed; right: var(--space-300); bottom: var(--space-300); width: 380px; max-width: calc(100vw - 32px); z-index: 90;
+  background: var(--color-background-fill-inverse); color: var(--color-text-inverse); border-radius: var(--shape-radius-400); box-shadow: var(--shadow-expressive, var(--shadow-lg));
+  padding: var(--space-250) var(--space-300) var(--space-200); display: grid; gap: var(--space-100); animation: tour-in var(--motion-duration-300) var(--motion-easing-emphasized); }
+@keyframes tour-in { from { opacity: 0; transform: translateY(16px); } }
+.tour__top { display: flex; align-items: center; justify-content: space-between; }
+.tour__eyebrow { font: var(--text-label-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--color-lime-300, var(--color-text-inverse-subtle)); display: inline-flex; gap: var(--space-50); align-items: center; }
+.tour__ctl { display: flex; gap: var(--space-50); }
+.tour__ctl button { width: 28px; height: 28px; border: 0; border-radius: var(--shape-radius-100); background: transparent; color: var(--color-text-inverse); cursor: pointer; display: grid; place-items: center; font-size: 16px; }
+.tour__ctl button:hover { background: rgba(255, 255, 255, .12); }
+.tour__bar { display: grid; grid-auto-flow: column; gap: 3px; margin-top: var(--space-50); }
+.tour__bar span { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .18); }
+.tour__bar .is-done { background: rgba(255, 255, 255, .55); }
+.tour__bar .is-now { background: var(--color-background-fill-brand-primary); }
+.tour__count { font: var(--text-label-light-sm); color: var(--color-text-inverse-subtle); margin: var(--space-50) 0 0; }
+.tour__title { font: var(--text-heading-xs); margin: 0; color: var(--color-text-inverse); }
+.tour__body { font: var(--text-body-sm); margin: 0; color: var(--color-text-inverse); opacity: .92; }
+.tour__why { font: var(--text-body-sm); margin: 0; padding: var(--space-100) var(--space-150); border-radius: var(--shape-radius-200); background: rgba(255, 255, 255, .08); color: var(--color-text-inverse); }
+.tour__why b { display: block; font: var(--text-label-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-inverse-subtle); margin-bottom: 2px; }
+.tour__try { font: var(--text-label-light-sm); margin: 0; display: flex; gap: var(--space-75); align-items: center; color: var(--color-text-inverse); }
+.tour__actions { display: flex; gap: var(--space-100); align-items: center; margin-top: var(--space-100); }
+.tour__spacer { flex: 1; }
+.tour__btn { height: var(--size-450); padding: 0 var(--space-200); border-radius: var(--shape-radius-100); border: 0; cursor: pointer; font: var(--text-label-md);
+  background: var(--color-background-fill-brand-primary); color: var(--color-text-default); }
+.tour__btn:hover { background: var(--color-background-fill-brand-primary-hover); }
+.tour__btn--ghost { background: transparent; color: var(--color-text-inverse); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.tour__btn--ghost:hover { background: rgba(255, 255, 255, .1); }
+.tour__btn:disabled { opacity: .35; cursor: default; }
+.tour__btn:focus-visible, .tour__ctl button:focus-visible, .tour__pill:focus-visible { outline: 2px solid var(--color-background-fill-brand-primary); outline-offset: 2px; }
+.tour__keys { font: var(--text-label-light-sm); color: var(--color-text-inverse-subtle); margin: 0; text-align: right; }
+.tour--top { bottom: auto; top: 80px; }
+.tour--left { right: auto; left: var(--space-300); }
+body:has(.tour) .view { padding-bottom: 300px; }
+.tour--min { width: auto; padding: 0; background: transparent; box-shadow: none; }
+.tour__pill { display: inline-flex; gap: var(--space-75); align-items: center; height: var(--size-500); padding: 0 var(--space-250); border-radius: var(--shape-radius-round); border: 0; cursor: pointer;
+  background: var(--color-background-fill-inverse); color: var(--color-text-inverse); font: var(--text-label-md); box-shadow: var(--shadow-lg); }
+/* spotlight ring around the element the step talks about */
+.tour-spot { position: relative; z-index: 2; outline: 3px solid var(--color-background-fill-brand-primary); outline-offset: 4px; border-radius: var(--shape-radius-300);
+  box-shadow: 0 0 0 9999px rgba(20, 24, 20, .18); animation: tour-pulse 1.6s var(--motion-easing-standard) 2; }
+@keyframes tour-pulse { 50% { outline-offset: 8px; } }
+body:has(.tour) .toasts { bottom: auto; top: 80px; }
+@media (max-width: 760px) {
+  .tour { left: var(--space-150); right: var(--space-150); bottom: var(--space-150); width: auto; padding: var(--space-200); }
+  .tour__keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tour, .tour-spot { animation: none; } }

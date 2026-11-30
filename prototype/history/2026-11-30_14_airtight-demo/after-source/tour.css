@@ -1,0 +1,33 @@
+/* Guided review layer (reviewer-only, loaded with ?tour=N).
+   Panel: Telegraph ContextMessage (inverse onboarding callout), used as specified; only its anchor
+   positioning is swapped for fixed placement because it points at regions, not one control.
+   Ring: the one composed piece, drawn in the ContextMessage's own inverse colour (dashed white inner line),
+   so it never borrows the product's lime/green selection strokes. */
+.tour { position: fixed; right: var(--space-300); bottom: var(--space-300); z-index: 90; max-width: calc(100vw - 32px); }
+.tour .tg-context-message { position: static; transform: none; max-width: 100%; box-shadow: var(--shadow-lg); }
+.tour__why { font: var(--text-body-sm) !important; color: var(--color-text-inverse-subtle) !important; }
+.tour__why b { color: var(--color-text-inverse); font-weight: var(--text-weight-bold); }
+.tour .tg-context-message__actions { flex-wrap: wrap; }
+.tour--top { bottom: auto; top: 80px; }
+.tour--left { right: auto; left: var(--space-300); }
+body:has(.tour) .view { padding-bottom: 300px; }
+.tour-ring { position: fixed; z-index: 80; pointer-events: none; opacity: 0; border-radius: var(--shape-radius-400);
+  border: 2px dashed var(--color-gray-white, #fff);
+  box-shadow: 0 0 0 3px var(--color-background-fill-inverse), 0 0 0 9999px rgba(20, 24, 20, .18);
+  transition: left var(--motion-duration-300) var(--motion-easing-emphasized), top var(--motion-duration-300) var(--motion-easing-emphasized), width var(--motion-duration-300) var(--motion-easing-emphasized), height var(--motion-duration-300) var(--motion-easing-emphasized), opacity var(--motion-duration-200) var(--motion-easing-standard); }
+.tour-ring.is-on { opacity: 1; }
+body:has(.tour) .toasts { bottom: auto; top: 80px; }
+@media (max-width: 760px) {
+  .tour { left: var(--space-150); right: var(--space-150); bottom: var(--space-150); }
+  .tour .tg-context-message { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .tour-ring { transition: none; } }
+
+/* launcher: DS ContextMessage sm + its pulse dot on the card's corner (DS draws it on the anchor edge) */
+.tour-launch .tg-context-message { position: relative; }
+.tour-launch .tg-context-message__pulse { top: -6px; left: -6px; }
+body:has(.tour-launch) .view { padding-bottom: 220px; }
+/* Problem / Solution pair: a short eyebrow label (DS label-xs, uppercase) above each line */
+.tour .tour__ps { display: grid; gap: var(--space-25); margin: var(--space-100) 0 0; }
+.tour .tour__ps + .tour__ps { margin-top: var(--space-150); }
+.tour__label { font: var(--text-label-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-inverse-subtle); }

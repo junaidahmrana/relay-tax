@@ -1,0 +1,628 @@
+/* =====================================================================
+   Relay Design System ("Telegraph") tokens: transcribed 1:1
+   Source: https://storybook.relayfi.design (package @relayfinancial/telegraph-foundation)
+   Extracted 2026-11-13 from the :root custom properties of the Storybook build
+   (assets/iframe-*.css), cross-checked against the Foundations/* and Tokens/* docs.
+   Names and values are exact. Two deliberate deviations, both marked:
+     1. Font-family tokens carry a fallback stack. Basis Grotesque and Radion B load from
+        design-system/fonts/ (exact DS files, licensed to Relay: private use only);
+        Copernicus and Tobias (marketing only) are not bundled and use substitutes.
+        Composite text-style tokens reference those vars instead of the bare name.
+     2. Motion tokens (--motion-*) are NOT published by the DS; they are MEASURED
+        from the live components and the Foundations/Motion videos.
+     3. @font-face below: installed copy, then bundled file, then Google substitute.
+   Load fonts with:
+   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+   ===================================================================== */
+:root {
+
+  /* --- Color · primitives (Tokens/Color/Primitive) — Sand, Gray, Alpha, Lime, Evergreen, Green, Red, Blue, Yellow, Purple, Copper, Mauve, Sage, Olive --- */
+  --color-sand-50: #fcfbf8;
+  --color-sand-100: #f9f8f1;
+  --color-sand-200: #f4f1e7;
+  --color-sand-300: #eae6d7;
+  --color-sand-400: #dcd7c1;
+  --color-sand-500: #cac3a5;
+  --color-sand-600: #a0997e;
+  --color-sand-700: #787159;
+  --color-sand-800: #4c4a3d;
+  --color-sand-900: #2a2922;
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #ebeaea;
+  --color-gray-300: #dcdbdb;
+  --color-gray-400: #d2d0d0;
+  --color-gray-500: #b2afae;
+  --color-gray-600: #918d8c;
+  --color-gray-700: #6d6a69;
+  --color-gray-800: #4d4747;
+  --color-gray-900: #25201f;
+  --color-gray-white: #ffffff;
+  --color-gray-black: #000000;
+  --color-alpha-100: #2a29220d;
+  --color-alpha-200: #2a29221a;
+  --color-alpha-300: #2a292229;
+  --color-alpha-400: #2a292238;
+  --color-alpha-500: #2a29225c;
+  --color-alpha-600: #2a292285;
+  --color-alpha-700: #2a2922ad;
+  --color-lime-50: #f8faec;
+  --color-lime-100: #f4f7e2;
+  --color-lime-200: #edf2cd;
+  --color-lime-300: #e5edb6;
+  --color-lime-400: #dce798;
+  --color-lime-500: #d5e27b;
+  --color-lime-600: #c4d651;
+  --color-lime-700: #abbb3a;
+  --color-lime-800: #575d32;
+  --color-lime-900: #35381e;
+  --color-evergreen-50: #f2f7f5;
+  --color-evergreen-100: #e6efeb;
+  --color-evergreen-200: #d3e4db;
+  --color-evergreen-300: #bdd6c9;
+  --color-evergreen-400: #a7c9b7;
+  --color-evergreen-500: #81b198;
+  --color-evergreen-600: #4c8567;
+  --color-evergreen-700: #236140;
+  --color-evergreen-800: #004822;
+  --color-evergreen-900: #003318;
+  --color-evergreen-1000: #002813;
+  --color-green-50: #edf8f1;
+  --color-green-100: #dff1e5;
+  --color-green-200: #d1ebd7;
+  --color-green-300: #b9dfc3;
+  --color-green-400: #9cceab;
+  --color-green-500: #6ab487;
+  --color-green-600: #4a966f;
+  --color-green-700: #327b59;
+  --color-green-800: #245c40;
+  --color-green-900: #193e2c;
+  --color-red-50: #fdf2f2;
+  --color-red-100: #fbe4e4;
+  --color-red-200: #f7caca;
+  --color-red-300: #f4b4b4;
+  --color-red-400: #ee8c9b;
+  --color-red-500: #e25066;
+  --color-red-600: #cf2637;
+  --color-red-700: #bc2030;
+  --color-red-800: #981b27;
+  --color-red-900: #58131a;
+  --color-blue-50: #f4f6fb;
+  --color-blue-100: #e4e9f7;
+  --color-blue-200: #cdd7ee;
+  --color-blue-300: #b6c6e7;
+  --color-blue-400: #96afdf;
+  --color-blue-500: #5f8ac9;
+  --color-blue-600: #3c6db3;
+  --color-blue-700: #2f568e;
+  --color-blue-800: #264a7e;
+  --color-blue-900: #1d3253;
+  --color-yellow-50: #fff4e5;
+  --color-yellow-100: #ffe9cc;
+  --color-yellow-200: #ffdeb2;
+  --color-yellow-300: #ffce8f;
+  --color-yellow-400: #ffc87a;
+  --color-yellow-500: #fbb655;
+  --color-yellow-600: #db8c15;
+  --color-yellow-700: #945d0a;
+  --color-yellow-800: #664919;
+  --color-yellow-900: #503911;
+  --color-purple-50: #f3f3fc;
+  --color-purple-100: #e3e2f8;
+  --color-purple-200: #cfcdf3;
+  --color-purple-300: #b8b4ee;
+  --color-purple-400: #8c87e3;
+  --color-purple-500: #6059d9;
+  --color-purple-600: #443db3;
+  --color-purple-700: #3d3894;
+  --color-purple-800: #343073;
+  --color-purple-900: #242244;
+  --color-copper-50: #f8efeb;
+  --color-copper-100: #f3e5de;
+  --color-copper-200: #ebd4c8;
+  --color-copper-300: #e3c1b0;
+  --color-copper-400: #daae97;
+  --color-copper-500: #c88665;
+  --color-copper-600: #b66034;
+  --color-copper-700: #8f4b29;
+  --color-copper-800: #6f3a20;
+  --color-copper-900: #4b2816;
+  --color-mauve-50: #f0f0f3;
+  --color-mauve-100: #e1e0e7;
+  --color-mauve-200: #d2d1da;
+  --color-mauve-300: #c3c1ce;
+  --color-mauve-400: #adaabc;
+  --color-mauve-500: #8e8aa2;
+  --color-mauve-600: #6a6585;
+  --color-mauve-700: #534f68;
+  --color-mauve-800: #3e3c4e;
+  --color-mauve-900: #2c2a37;
+  --color-sage-50: #f6f5ec;
+  --color-sage-100: #f2f0e4;
+  --color-sage-200: #e8e5cf;
+  --color-sage-300: #ddd9ba;
+  --color-sage-400: #cfc99c;
+  --color-sage-500: #b1ab7c;
+  --color-sage-600: #8b865b;
+  --color-sage-700: #716d4b;
+  --color-sage-800: #514e39;
+  --color-sage-900: #37362a;
+  --color-olive-50: #f5f6f3;
+  --color-olive-100: #ebede7;
+  --color-olive-200: #d9ddd1;
+  --color-olive-300: #c9cfbf;
+  --color-olive-400: #b2bba3;
+  --color-olive-500: #9faa8c;
+  --color-olive-600: #778069;
+  --color-olive-700: #5e6553;
+  --color-olive-800: #44493c;
+  --color-olive-900: #32352c;
+
+  /* --- Color · semantic background (Tokens/Color/Semantic/Background): background, surface, fill + hover/active states --- */
+  --color-background-default: #f9f8f1;
+  --color-background-default-hover: #f4f1e7;
+  --color-background-default-active: #f4f1e7;
+  --color-background-alt: #f4f1e7;
+  --color-background-alt-hover: #eae6d7;
+  --color-background-alt-active: #eae6d7;
+  --color-background-surface-default: #fcfbf8;
+  --color-background-surface-default-hover: #f4f1e7;
+  --color-background-surface-default-active: #eae6d7;
+  --color-background-surface-alt: #f4f1e7;
+  --color-background-surface-alt-hover: #eae6d7;
+  --color-background-surface-alt-active: #dcd7c1;
+  --color-background-surface-success: #dff1e5;
+  --color-background-surface-success-hover: #d1ebd7;
+  --color-background-surface-success-active: #b9dfc3;
+  --color-background-surface-critical: #fbe4e4;
+  --color-background-surface-critical-hover: #f7caca;
+  --color-background-surface-critical-active: #f4b4b4;
+  --color-background-surface-warning: #ffe9cc;
+  --color-background-surface-warning-hover: #ffdeb2;
+  --color-background-surface-warning-active: #ffce8f;
+  --color-background-surface-info: #e4e9f7;
+  --color-background-surface-info-hover: #cdd7ee;
+  --color-background-surface-info-active: #b6c6e7;
+  --color-background-surface-brand-primary: #edf2cd;
+  --color-background-surface-brand-primary-hover: #e5edb6;
+  --color-background-surface-brand-primary-active: #dce798;
+  --color-background-surface-brand-secondary: #e6efeb;
+  --color-background-surface-brand-secondary-hover: #d3e4db;
+  --color-background-surface-brand-secondary-active: #bdd6c9;
+  --color-background-surface-magic: #e3e2f8;
+  --color-background-surface-magic-hover: #cfcdf3;
+  --color-background-surface-magic-active: #b8b4ee;
+  --color-background-fill-default: #eae6d7;
+  --color-background-fill-default-hover: #dcd7c1;
+  --color-background-fill-default-active: #cac3a5;
+  --color-background-fill-inverse: #2a2922;
+  --color-background-fill-inverse-hover: #4c4a3d;
+  --color-background-fill-inverse-active: #787159;
+  --color-background-fill-success: #327b59;
+  --color-background-fill-success-hover: #245c40;
+  --color-background-fill-success-active: #193e2c;
+  --color-background-fill-critical: #cf2637;
+  --color-background-fill-critical-hover: #bc2030;
+  --color-background-fill-critical-active: #981b27;
+  --color-background-fill-warning: #fbb655;
+  --color-background-fill-warning-hover: #db8c15;
+  --color-background-fill-warning-active: #945d0a;
+  --color-background-fill-info: #3c6db3;
+  --color-background-fill-info-hover: #2f568e;
+  --color-background-fill-info-active: #264a7e;
+  --color-background-fill-brand-primary: #d5e27b;
+  --color-background-fill-brand-primary-hover: #c4d651;
+  --color-background-fill-brand-primary-active: #abbb3a;
+  --color-background-fill-brand-secondary: #004822;
+  --color-background-fill-brand-secondary-hover: #236140;
+  --color-background-fill-brand-secondary-active: #4c8567;
+  --color-background-fill-magic: #6059d9;
+  --color-background-fill-magic-hover: #443db3;
+  --color-background-fill-magic-active: #3d3894;
+
+  /* --- Color · semantic border (Tokens/Color/Semantic/Border) --- */
+  --color-border-default: #dcd7c1;
+  --color-border-subtle: #eae6d7;
+  --color-border-bold: #a0997e;
+  --color-border-success-default: #9cceab;
+  --color-border-success-bold: #4a966f;
+  --color-border-critical-default: #ee8c9b;
+  --color-border-critical-bold: #cf2637;
+  --color-border-warning-default: #ffc87a;
+  --color-border-warning-bold: #db8c15;
+  --color-border-info-default: #96afdf;
+  --color-border-info-bold: #3c6db3;
+  --color-border-brand-primary-default: #dce798;
+  --color-border-brand-primary-bold: #abbb3a;
+  --color-border-brand-secondary-default: #a7c9b7;
+  --color-border-brand-secondary-bold: #004822;
+  --color-border-magic-default: #8c87e3;
+  --color-border-magic-bold: #443db3;
+
+  /* --- Color · semantic text (Tokens/Color/Semantic/Text) --- */
+  --color-text-default: #25201f;
+  --color-text-subtle: #4d4747;
+  --color-text-disabled: #918d8c;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-subtle: #d2d0d0;
+  --color-text-inverse-disabled: #918d8c;
+  --color-text-link: #236140;
+  --color-text-success: #245c40;
+  --color-text-critical: #bc2030;
+  --color-text-warning: #945d0a;
+  --color-text-info: #2f568e;
+  --color-text-brand-primary: #d5e27b;
+  --color-text-brand-secondary: #004822;
+  --color-text-magic: #443db3;
+
+  /* --- Color · semantic icon (Tokens/Color/Semantic/Icon) --- */
+  --color-icon-default: #4d4747;
+  --color-icon-subtle: #6d6a69;
+  --color-icon-disabled: #b2afae;
+  --color-icon-inverse: #ffffff;
+  --color-icon-inverse-subtle: #d2d0d0;
+  --color-icon-inverse-disabled: #918d8c;
+  --color-icon-link: #236140;
+  --color-icon-success: #327b59;
+  --color-icon-critical: #cf2637;
+  --color-icon-warning: #945d0a;
+  --color-icon-info: #3c6db3;
+  --color-icon-brand-primary: #d5e27b;
+  --color-icon-brand-secondary: #4c8567;
+  --color-icon-magic: #6059d9;
+
+  /* --- Typography · primitives (Tokens/Typography/Primitive): family, size, weight, line-height --- */
+  --text-font-basis: BasisGrotesque, "Instrument Sans", "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; /* DS value: BasisGrotesque */
+  --text-font-radion: RadionB, "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; /* DS value: RadionB */
+  --text-font-copernicus: Copernicus, "Source Serif 4", Georgia, serif; /* DS value: Copernicus */
+  --text-font-tobias: Tobias, "Fraunces", Georgia, serif; /* DS value: Tobias */
+  --text-size-25: 11px;
+  --text-size-50: 12px;
+  --text-size-75: 14px;
+  --text-size-100: 16px;
+  --text-size-200: 20px;
+  --text-size-300: 25px;
+  --text-size-400: 32px;
+  --text-size-500: 40px;
+  --text-size-600: 51px;
+  --text-size-700: 64px;
+  --text-size-800: 72px;
+  --text-size-900: 81px;
+  --text-size-1000: 96px;
+  --text-weight-light: 300;
+  --text-weight-regular: 400;
+  --text-weight-medium: 500;
+  --text-weight-semibold: 600;
+  --text-weight-bold: 700;
+  --text-line-height-tight: .8;
+  --text-line-height-regular: 1.25;
+  --text-line-height-loose: 1.45;
+
+  /* --- Typography · styles (Tokens/Typography/Styles): font shorthands. NOTE: letter-spacing / text-transform / tabular-nums are NOT in the shorthand; use the .rt-text-* classes below --- */
+  --text-body-sm: 400 12px/1.45 var(--text-font-basis);
+  --text-body-md: 400 14px/1.45 var(--text-font-basis);
+  --text-body-lg: 400 16px/1.45 var(--text-font-basis);
+  --text-body-xl: 400 20px/1.45 var(--text-font-basis);
+  --text-label-xs: 700 11px/1.25 var(--text-font-basis);
+  --text-label-sm: 700 12px/1.25 var(--text-font-basis);
+  --text-label-md: 700 14px/1.25 var(--text-font-basis);
+  --text-label-lg: 700 16px/1.25 var(--text-font-basis);
+  --text-label-xl: 700 20px/1.25 var(--text-font-basis);
+  --text-label-light-sm: 500 12px/1.25 var(--text-font-basis);
+  --text-label-light-md: 500 14px/1.25 var(--text-font-basis);
+  --text-label-light-lg: 500 16px/1.25 var(--text-font-basis);
+  --text-label-light-xl: 500 20px/1.25 var(--text-font-basis);
+  --text-number-sm: 400 12px/1.25 var(--text-font-basis);
+  --text-number-md: 400 14px/1.25 var(--text-font-basis);
+  --text-number-lg: 400 16px/1.25 var(--text-font-basis);
+  --text-number-xl: 400 20px/1.25 var(--text-font-basis);
+  --text-number-2xl: 400 25px/1.25 var(--text-font-basis);
+  --text-number-3xl: 400 32px/1.25 var(--text-font-basis);
+  --text-number-4xl: 400 40px/1.25 var(--text-font-basis);
+  --text-number-5xl: 400 51px/1.25 var(--text-font-basis);
+  --text-number-bold-sm: 500 12px/1.25 var(--text-font-basis);
+  --text-number-bold-md: 500 14px/1.25 var(--text-font-basis);
+  --text-number-bold-lg: 500 16px/1.25 var(--text-font-basis);
+  --text-number-bold-xl: 500 20px/1.25 var(--text-font-basis);
+  --text-number-bold-2xl: 500 25px/1.25 var(--text-font-basis);
+  --text-number-bold-3xl: 500 32px/1.25 var(--text-font-basis);
+  --text-number-bold-4xl: 500 40px/1.25 var(--text-font-basis);
+  --text-number-bold-5xl: 500 51px/1.25 var(--text-font-basis);
+  --text-heading-xs: 600 16px/1.25 var(--text-font-radion);
+  --text-heading-sm: 600 20px/1.25 var(--text-font-radion);
+  --text-heading-md: 600 25px/1.25 var(--text-font-radion);
+  --text-heading-lg: 600 32px/1.25 var(--text-font-radion);
+  --text-heading-xl: 600 40px/1.25 var(--text-font-radion);
+  --text-heading-2xl: 600 51px/1.25 var(--text-font-radion);
+  --text-heading-3xl: 600 64px/1.25 var(--text-font-radion);
+  --text-display-sm: 700 40px/.8 var(--text-font-radion);
+  --text-display-md: 700 51px/.8 var(--text-font-radion);
+  --text-display-lg: 700 64px/.8 var(--text-font-radion);
+  --text-display-xl: 700 72px/.8 var(--text-font-radion);
+  --text-display-2xl: 700 81px/.8 var(--text-font-radion);
+  --text-display-3xl: 700 96px/.8 var(--text-font-radion);
+  --text-display-serif-xs: 300 32px/.8 var(--text-font-tobias);
+  --text-display-serif-sm: 300 40px/.8 var(--text-font-tobias);
+  --text-display-serif-md: 300 51px/.8 var(--text-font-tobias);
+  --text-display-serif-lg: 300 64px/.8 var(--text-font-tobias);
+  --text-display-serif-xl: 300 72px/.8 var(--text-font-tobias);
+  --text-display-serif-2xl: 300 81px/.8 var(--text-font-tobias);
+  --text-display-serif-3xl: 300 96px/.8 var(--text-font-tobias);
+
+  /* --- Size · base (Tokens/Size/Base) --- */
+  --size-0: 0px;
+  --size-25: 2px;
+  --size-50: 4px;
+  --size-75: 6px;
+  --size-100: 8px;
+  --size-150: 12px;
+  --size-200: 16px;
+  --size-250: 20px;
+  --size-300: 24px;
+  --size-350: 28px;
+  --size-400: 32px;
+  --size-450: 36px;
+  --size-500: 40px;
+  --size-550: 44px;
+  --size-600: 48px;
+  --size-700: 56px;
+  --size-800: 64px;
+  --size-900: 72px;
+  --size-1000: 80px;
+  --size-1100: 88px;
+  --size-1200: 96px;
+
+  /* --- Size · breakpoints (Tokens/Size/Breakpoints) --- */
+  --size-breakpoint-sm: 544px;
+  --size-breakpoint-md: 768px;
+  --size-breakpoint-lg: 1024px;
+  --size-breakpoint-xl: 1280px;
+  --size-breakpoint-2xl: 1440px;
+
+  /* --- Size · viewports (Tokens/Size/Viewports). Media-query strings; CSS cannot use var() inside @media, so copy the value --- */
+  --size-viewport-narrow: (max-width: 768px);
+  --size-viewport-regular: (min-width: 768px);
+  --size-viewport-wide: (min-width: 1280px);
+
+  /* --- Spacing (Tokens/Spacing): 8px base, suffix = % of 8px --- */
+  --space-0: 0px;
+  --space-25: 2px;
+  --space-50: 4px;
+  --space-75: 6px;
+  --space-100: 8px;
+  --space-150: 12px;
+  --space-200: 16px;
+  --space-250: 20px;
+  --space-300: 24px;
+  --space-400: 32px;
+  --space-500: 40px;
+  --space-600: 48px;
+  --space-700: 56px;
+  --space-800: 64px;
+  --space-1000: 80px;
+  --space-1200: 96px;
+
+  /* --- Shadow (Tokens/Shadow) --- */
+  --shadow-sm: 0px 1px 3px 0px rgba(120, 113, 89, .12);
+  --shadow-md: 0px 1px 3px -1px rgba(120, 113, 89, .19), 0px 3px 18px -1px rgba(120, 113, 89, .16);
+  --shadow-lg: 0px 4px 12px 0px rgba(120, 113, 89, .25), 0px 8px 30px -3px rgba(120, 113, 89, .18), 0px 30px 40px -3px rgba(120, 113, 89, .25);
+  --shadow-expressive: 0px 12px 30px 0px rgba(42, 41, 34, .3), 0px 58px 44px -3px rgba(42, 41, 34, .05), 0px 92px 50px -4px rgba(42, 41, 34, .06);
+
+  /* --- Shape (Tokens/Shape): radius, border width, focus ring --- */
+  --shape-radius-0: 0px;
+  --shape-radius-50: 2px;
+  --shape-radius-100: 4px;
+  --shape-radius-150: 6px;
+  --shape-radius-200: 8px;
+  --shape-radius-300: 12px;
+  --shape-radius-400: 16px;
+  --shape-radius-round: 9999px;
+  --shape-border-0: 0px;
+  --shape-border-100: 1px;
+  --shape-border-200: 2px;
+  --shape-border-400: 4px;
+  --shape-focus-ring-default: #a7c9b7 3px solid;
+  --shape-focus-ring-critical: #ee8c9b 3px solid;
+
+  /* --- Legacy palette aliases (still emitted by telegraph-foundation; prefer --color-* names above) --- */
+  --neutral-50: #fcfbf8;
+  --neutral-100: #f9f8f1;
+  --neutral-200: #f4f1e7;
+  --neutral-300: #eae6d7;
+  --neutral-400: #dcd7c1;
+  --neutral-500: #cac3a5;
+  --neutral-600: #a0997e;
+  --neutral-700: #787159;
+  --neutral-800: #4c4a3d;
+  --neutral-900: #2a2922;
+  --neutral-white: #ffffff;
+  --neutral-black: #000000;
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #ebeaea;
+  --gray-300: #dcdbdb;
+  --gray-400: #d2d0d0;
+  --gray-500: #b2afae;
+  --gray-600: #918d8c;
+  --gray-700: #6d6a69;
+  --gray-800: #4d4747;
+  --gray-900: #25201f;
+  --primary-50: #f8faec;
+  --primary-100: #f4f7e2;
+  --primary-200: #edf2cd;
+  --primary-300: #e5edb6;
+  --primary-400: #dce798;
+  --primary-500: #d5e27b;
+  --primary-600: #c4d651;
+  --primary-700: #abbb3a;
+  --primary-800: #575d32;
+  --primary-900: #35381e;
+  --secondary-50: #f2f7f5;
+  --secondary-100: #e6efeb;
+  --secondary-200: #d3e4db;
+  --secondary-300: #bdd6c9;
+  --secondary-400: #a7c9b7;
+  --secondary-500: #81b198;
+  --secondary-600: #4c8567;
+  --secondary-700: #236140;
+  --secondary-800: #004822;
+  --secondary-900: #003318;
+  --success-50: #edf8f1;
+  --success-100: #dff1e5;
+  --success-200: #d1ebd7;
+  --success-300: #b9dfc3;
+  --success-400: #9cceab;
+  --success-500: #6ab487;
+  --success-600: #4a966f;
+  --success-700: #327b59;
+  --success-800: #245c40;
+  --success-900: #193e2c;
+  --critical-50: #fdf2f2;
+  --critical-100: #fbe4e4;
+  --critical-200: #f7caca;
+  --critical-300: #f4b4b4;
+  --critical-400: #ee8c9b;
+  --critical-500: #e25066;
+  --critical-600: #cf2637;
+  --critical-700: #bc2030;
+  --critical-800: #981b27;
+  --critical-900: #58131a;
+  --info-50: #f4f6fb;
+  --info-100: #e4e9f7;
+  --info-200: #cdd7ee;
+  --info-300: #b6c6e7;
+  --info-400: #96afdf;
+  --info-500: #5f8ac9;
+  --info-600: #3c6db3;
+  --info-700: #2f568e;
+  --info-800: #264a7e;
+  --info-900: #1d3253;
+  --caution-50: #fff4e5;
+  --caution-100: #ffe9cc;
+  --caution-200: #ffdeb2;
+  --caution-300: #ffce8f;
+  --caution-400: #ffc87a;
+  --caution-500: #fbb655;
+  --caution-600: #db8c15;
+  --caution-700: #945d0a;
+  --caution-800: #664919;
+  --caution-900: #503911;
+  --data-50: #f3f3fc;
+  --data-100: #e3e2f8;
+  --data-200: #cfcdf3;
+  --data-300: #b8b4ee;
+  --data-400: #8c87e3;
+  --data-500: #6059d9;
+  --data-600: #443db3;
+  --data-700: #3d3894;
+  --data-800: #343073;
+  --data-900: #242244;
+
+  /* --- Motion (MEASURED; the DS publishes principles, not tokens) ---
+     Measured from the live components (per-frame sampling, least-squares cubic-bezier fit)
+     and the Foundations/Motion example videos (frame analysis). See relay-ds-map.md "Motion".
+     Modal + Side Panel enter ....... 300ms cubic-bezier(.2,0,0,1)  (rms .005; = DS rt-duration-300 rt-ease-[cubic-bezier(0.2,0,0,1)])
+     Overlay fade ................... 300ms ease-out
+     Tooltip fade ................... 200ms ease-out (CSS module _fadeIn)
+     ToggleGroup thumb .............. 300ms ~cubic-bezier(.3,.6,.3,1) + scaleX .96->1
+     Button hover text slide ........ 370ms cubic-bezier(.16,1,.3,1)
+     Number count (utilitarian) ..... 400ms ease-out cubic (video: 53% at 25% t, 80% at 42%, 96% at 67%)
+     Button/inputs colour ........... 80ms ease-out / inputs 50ms + outline 100ms
+     Flow step (Progress) ........... exit 200ms + enter 200ms, ~24px horizontal drift
+     Spinner 1s linear; Skeleton shimmer 1.2s linear; ContextMessage ping 2s cubic-bezier(0,0,.2,1) */
+  --motion-duration-50: 50ms;
+  --motion-duration-instant: 80ms;
+  --motion-duration-100: 100ms;
+  --motion-duration-150: 150ms;
+  --motion-duration-200: 200ms;
+  --motion-duration-300: 300ms;
+  --motion-duration-370: 370ms;
+  --motion-duration-400: 400ms;
+  --motion-duration-500: 500ms;
+  --motion-duration-800: 800ms;
+  --motion-duration-1000: 1000ms;
+  --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);   /* Tailwind default: utilitarian state changes */
+  --motion-easing-out: cubic-bezier(0, 0, 0.2, 1);          /* rt-ease-out */
+  --motion-easing-fade: ease-out;                           /* overlay, tooltip */
+  --motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);   /* macro: dialogs, panels, entry */
+  --motion-easing-expressive: cubic-bezier(0.16, 1, 0.3, 1);/* hover text, playful micro */
+  --motion-easing-thumb: cubic-bezier(0.3, 0.6, 0.3, 1);    /* selection thumb (spring-like) */
+  --motion-easing-number: cubic-bezier(0.33, 1, 0.68, 1);   /* count-up / count-down */
+  --motion-easing-move: cubic-bezier(0.42, 0, 0.58, 1);     /* continuity: element changes position (video "Change") */
+  --motion-easing-button: ease-out;
+  --motion-flow-distance: 24px;                             /* Progress: step exit/enter drift */
+}
+
+/* Exact DS fonts (Basis Grotesque Pro, Radion B), files in design-system/fonts/.
+   Licensed to Relay: for this private prototype only. Do not publish or redistribute.
+   local() first (an installed copy wins), then the bundled file; substitutes only if both fail. */
+@font-face { font-family: BasisGrotesque; font-style: normal; font-weight: 400; font-display: swap; src: local("Basis Grotesque Pro"), local("BasisGrotesquePro-Regular"); }
+@font-face { font-family: BasisGrotesque; font-style: normal; font-weight: 500; font-display: swap; src: local("Basis Grotesque Pro Medium"), local("BasisGrotesquePro-Medium"); }
+@font-face { font-family: BasisGrotesque; font-style: normal; font-weight: 700; font-display: swap; src: local("Basis Grotesque Pro Bold"), local("BasisGrotesquePro-Bold"); }
+@font-face { font-family: RadionB; font-style: normal; font-weight: 600; font-display: swap; src: local("Radion B Demi"), local("RadionB-Demi"); }
+@font-face { font-family: RadionB; font-style: normal; font-weight: 700; font-display: swap; src: local("Radion B Bold"), local("RadionB-Bold"); }
+
+/* =====================================================================
+   Typography style classes: exact copies of the DS Tailwind utilities
+   (they add letter-spacing / text-transform / tabular-nums that the
+   shorthand tokens cannot carry)
+   ===================================================================== */
+.rt-text-body-sm { font-family:var(--text-font-basis); font-size:12px; font-weight:400; line-height:1.45; }
+.rt-text-body-md { font-family:var(--text-font-basis); font-size:14px; font-weight:400; line-height:1.45; }
+.rt-text-body-lg { font-family:var(--text-font-basis); font-size:16px; font-weight:400; line-height:1.45; }
+.rt-text-body-xl { font-family:var(--text-font-basis); font-size:20px; font-weight:400; line-height:1.45; }
+.rt-text-label-xs { font-family:var(--text-font-basis); font-size:11px; font-weight:700; line-height:1.25; letter-spacing:.04em; text-transform:uppercase; }
+.rt-text-label-sm { font-family:var(--text-font-basis); font-size:12px; font-weight:700; line-height:1.25; }
+.rt-text-label-md { font-family:var(--text-font-basis); font-size:14px; font-weight:700; line-height:1.25; }
+.rt-text-label-lg { font-family:var(--text-font-basis); font-size:16px; font-weight:700; line-height:1.25; }
+.rt-text-label-xl { font-family:var(--text-font-basis); font-size:20px; font-weight:700; line-height:1.25; }
+.rt-text-label-light-sm { font-family:var(--text-font-basis); font-size:12px; font-weight:500; line-height:1.25; }
+.rt-text-label-light-md { font-family:var(--text-font-basis); font-size:14px; font-weight:500; line-height:1.25; }
+.rt-text-label-light-lg { font-family:var(--text-font-basis); font-size:16px; font-weight:500; line-height:1.25; }
+.rt-text-label-light-xl { font-family:var(--text-font-basis); font-size:20px; font-weight:500; line-height:1.25; }
+.rt-text-number-sm { font-family:var(--text-font-basis); font-size:12px; font-weight:400; line-height:1.25; font-variant-numeric:tabular-nums; }
+.rt-text-number-md { font-family:var(--text-font-basis); font-size:14px; font-weight:400; line-height:1.25; font-variant-numeric:tabular-nums; }
+.rt-text-number-lg { font-family:var(--text-font-basis); font-size:16px; font-weight:400; line-height:1.25; font-variant-numeric:tabular-nums; }
+.rt-text-number-xl { font-family:var(--text-font-basis); font-size:20px; font-weight:400; line-height:1.25; font-variant-numeric:tabular-nums; }
+.rt-text-number-2xl { font-family:var(--text-font-basis); font-size:25px; font-weight:400; line-height:1.25; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.rt-text-number-3xl { font-family:var(--text-font-basis); font-size:32px; font-weight:400; line-height:1.25; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.rt-text-number-4xl { font-family:var(--text-font-basis); font-size:40px; font-weight:400; line-height:1.25; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.rt-text-number-bold-sm { font-family:var(--text-font-basis); font-size:12px; font-weight:500; line-height:1.25; font-variant-numeric:tabular-nums; }
+.rt-text-number-bold-md { font-family:var(--text-font-basis); font-size:14px; font-weight:500; line-height:1.25; font-variant-numeric:tabular-nums; }
+.rt-text-number-bold-lg { font-family:var(--text-font-basis); font-size:16px; font-weight:500; line-height:1.25; font-variant-numeric:tabular-nums; }
+.rt-text-number-bold-xl { font-family:var(--text-font-basis); font-size:20px; font-weight:500; line-height:1.25; font-variant-numeric:tabular-nums; }
+.rt-text-number-bold-2xl { font-family:var(--text-font-basis); font-size:25px; font-weight:500; line-height:1.25; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.rt-text-number-bold-3xl { font-family:var(--text-font-basis); font-size:32px; font-weight:500; line-height:1.25; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.rt-text-number-bold-4xl { font-family:var(--text-font-basis); font-size:40px; font-weight:500; line-height:1.25; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.rt-text-heading-xs { font-family:var(--text-font-radion); font-size:16px; font-weight:600; line-height:1.25; }
+.rt-text-heading-sm { font-family:var(--text-font-radion); font-size:20px; font-weight:600; line-height:1.25; }
+.rt-text-heading-md { font-family:var(--text-font-radion); font-size:25px; font-weight:600; line-height:1.25; }
+.rt-text-heading-lg { font-family:var(--text-font-radion); font-size:32px; font-weight:600; line-height:1.25; }
+.rt-text-heading-xl { font-family:var(--text-font-radion); font-size:40px; font-weight:600; line-height:1.25; }
+.rt-text-heading-2xl { font-family:var(--text-font-radion); font-size:51px; font-weight:600; line-height:1.25; }
+.rt-text-heading-3xl { font-family:var(--text-font-radion); font-size:64px; font-weight:600; line-height:1.25; }
+.rt-text-display-sm { font-family:var(--text-font-radion); font-size:40px; font-weight:700; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-md { font-family:var(--text-font-radion); font-size:51px; font-weight:700; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-lg { font-family:var(--text-font-radion); font-size:64px; font-weight:700; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-xl { font-family:var(--text-font-radion); font-size:72px; font-weight:700; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-2xl { font-family:var(--text-font-radion); font-size:81px; font-weight:700; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-3xl { font-family:var(--text-font-radion); font-size:96px; font-weight:700; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-serif-xs { font-family:var(--text-font-tobias); font-size:32px; font-weight:300; font-style:italic; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-serif-sm { font-family:var(--text-font-tobias); font-size:40px; font-weight:300; font-style:italic; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-serif-md { font-family:var(--text-font-tobias); font-size:51px; font-weight:300; font-style:italic; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-serif-lg { font-family:var(--text-font-tobias); font-size:64px; font-weight:300; font-style:italic; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-serif-xl { font-family:var(--text-font-tobias); font-size:72px; font-weight:300; font-style:italic; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-serif-2xl { font-family:var(--text-font-tobias); font-size:81px; font-weight:300; font-style:italic; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+.rt-text-display-serif-3xl { font-family:var(--text-font-tobias); font-size:96px; font-weight:300; font-style:italic; line-height:.8; letter-spacing:-.03em; text-transform:uppercase; }
+
+/* Semantic colour utilities used across components (subset of the rt- classes) */
+.rt-tabular-nums { font-variant-numeric: tabular-nums; }
+
+@keyframes rt-spin { 100% { transform: rotate(360deg); } }
+@keyframes rt-caret-blink { 0%, 70%, 100% { opacity: 1; } 20%, 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration-50: 0ms; --motion-duration-instant: 0ms; --motion-duration-100: 0ms; --motion-duration-150: 0ms;
+          --motion-duration-200: 0ms; --motion-duration-300: 0ms; --motion-duration-370: 0ms; --motion-duration-400: 0ms;
+          --motion-duration-500: 0ms; --motion-duration-800: 0ms; --motion-flow-distance: 0px; }
+}

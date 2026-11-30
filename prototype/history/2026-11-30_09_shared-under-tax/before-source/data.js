@@ -1,0 +1,147 @@
+/* Relay Tax prototype data. All business data is fictional.
+   Rules: IRS Topic 306, Pub 505 (2026), Form 2210 instructions, 1099-MISC/NEC instructions (12/2026).
+   Scenarios are picked with ?s=… (see STATES.md). The product UI never mentions them. */
+window.TAX = (() => {
+  const owner = { name: 'Sam Ortiz', first: 'Sam', initials: 'SO', business: 'Ortiz Studio', legal: 'Ortiz Studio LLC', entity: 'Single-member LLC', state: 'Massachusetts', stateCode: 'MA' };
+  const cpa = { name: 'Maya Chen', first: 'Maya', title: 'CPA', firm: 'Northside Tax Co.', initials: 'MC', email: 'maya@northsidetax.example' };
+
+  const q2026 = [
+    { q: 'Q1', due: '2026-04-15', paid: '2026-04-14', amount: 7800 },
+    { q: 'Q2', due: '2026-06-15', paid: '2026-06-12', amount: 7800 },
+    { q: 'Q3', due: '2026-09-15', paid: '2026-09-15', amount: 7800 },
+    { q: 'Q4', due: '2027-01-15', paid: null, amount: null },
+  ];
+  const q2027 = [
+    { q: 'Q1', due: '2027-04-15', paid: null, amount: null },
+    { q: 'Q2', due: '2027-06-15', paid: null, amount: null },
+    { q: 'Q3', due: '2027-09-15', paid: null, amount: null },
+    { q: 'Q4', due: '2028-01-15', paid: null, amount: null },
+  ];
+
+  const base = {
+    today: '2026-11-29',
+    taxYear: 2026,
+    setupDone: true,
+    firstYear: false,
+    priorYear: { year: 2025, totalTax: 31200, agi: 138400 },
+    cpaStatus: 'linked',            // linked · invited · none
+    cpaTarget: null,                 // { fed, state, note, date }
+    stateTarget: 1450,               // MA quarterly, set by CPA
+    taxBalance: 6150,
+    opBalance: 28940,
+    setAside: 0.15,
+    quarters: q2026,
+    plan: null,                      // { now, later, by }
+    filing: null,                    // April: { filed, owed, nextTax, nextAgi }
+    outlook: { ytd: 171800, ytdPrev: 131100, change: 0.31, low: 9000, high: 14000, at15: 4300, at22: 10100 },
+    history: [{ date: '2026-11-02', who: 'Relay', label: 'Safe harbor', amount: 7800, note: '100% of your 2025 tax ($31,200) ÷ 4' }],
+    lastViewed: 'Nov 26',
+    notifications: [
+      { id: 'n1', icon: 'warning', tone: 'warning', title: 'You’re $1,650 short for Jan 15', body: 'Move money to Tax to stay covered.', when: 'Today', href: '#tax' },
+      { id: 'n2', icon: 'chat-circle-dots', tone: 'magic', title: '4 quick questions', body: 'About 30 seconds. Keeps your books ready for Maya.', when: 'Nov 21', href: '#tax/books' },
+      { id: 'n3', icon: 'eye', tone: 'info', title: 'Maya viewed your package', body: '43% done, ready Feb 1.', when: 'Nov 26', href: '#tax/package' },
+      { id: 'n4', icon: 'check-circle', tone: 'success', title: 'Q3 payment found', body: '$7,800 to the IRS from Tax ••2291.', when: 'Sep 15', href: '#tax' },
+      { id: 'm1', icon: 'chat-circle-text', tone: 'info', title: 'Maya sent a message', body: 'Package is coming along. When you get a minute…', when: 'Nov 26', href: '#shared/maya/conversation' },
+      { id: 'r1n', icon: 'file-arrow-up', tone: 'warning', title: 'Maya requested a document', body: 'Home office measurements', when: 'Nov 26', href: '#shared/maya/documents' },
+    ],
+    portalInvite: false,
+    thread: [
+      { from: 'owner', text: 'Hi Maya, I set up the Tax page in Relay. You should see my package there now.', at: 'Nov 12' },
+      { from: 'cpa', text: 'Got it, thanks Sam. Package is coming along. When you get a minute, can you answer the 4 quick questions? Saves us a back-and-forth in March.', at: 'Nov 26' },
+    ],
+    unread: { owner: 1, cpa: 0 },
+    requests: [{ id: 'r1', name: 'Home office measurements', note: 'Square footage of your office and of the whole home, for the home office deduction.', at: 'Nov 26', status: 'open', file: null }],
+    uploads: [{ name: '2025 federal return.pdf', at: 'Nov 2', size: '1.4 MB' }],
+    seen: 'Nov 26',
+  };
+
+  const scenarios = {
+    short: {},
+    covered: { taxBalance: 8020, notifications: base.notifications.slice(1) },
+    cantcover: { opBalance: 900 },
+    paid: {
+      today: '2026-12-03', taxBalance: 1240, setAside: 0.22,
+      quarters: q2026.map(q => q.q === 'Q4' ? { ...q, paid: '2026-12-02', amount: 7800 } : q),
+      notifications: [{ id: 'n5', icon: 'check-circle', tone: 'success', title: 'Q4 payment found', body: 'All 4 payments for 2026 are done.', when: 'Dec 2', href: '#tax' }, ...base.notifications.slice(1)],
+    },
+    new: {
+      setupDone: false, cpaStatus: 'none', history: [], thread: [], unread: { owner: 0, cpa: 0 }, requests: [], uploads: [],
+      notifications: [{ id: 'n0', icon: 'sparkle', tone: 'magic', title: 'We found 3 IRS payments this year', body: 'Set your tax target to see if you’re covered for Jan 15.', when: 'Today', href: '#tax/setup' }],
+    },
+    firstyear: {
+      firstYear: true, priorYear: null, history: [],
+      thread: [{ from: 'owner', text: 'Hi Maya, this is my first full year. Can you set my quarterly tax target in Relay?', at: 'Nov 20' }, { from: 'cpa', text: 'On it. I’ll look at your numbers this week and set it there.', at: 'Nov 21' }],
+      unread: { owner: 0, cpa: 0 }, requests: [],
+      quarters: q2026.map(q => ({ ...q, paid: null, amount: null })),
+      taxBalance: 9800,
+      notifications: [{ id: 'n6', icon: 'hourglass', tone: 'info', title: 'Maya is setting your target', body: 'You asked on Nov 20. We’ll tell you when it’s ready.', when: 'Nov 20', href: '#tax' }],
+    },
+    nocpa: { cpaStatus: 'none', thread: [], unread: { owner: 0, cpa: 0 }, requests: [], notifications: base.notifications.filter(n => !['n3', 'm1', 'r1n'].includes(n.id)) },
+    april: {
+      today: '2027-04-02', taxBalance: 10100, setAside: 0.22,
+      quarters: q2026.map(q => q.q === 'Q4' ? { ...q, paid: '2027-01-12', amount: 7800 } : q),
+      filing: { filed: '2027-03-28', owed: 11240, nextTax: 42440, nextAgi: 186900 },
+      notifications: [
+        { id: 'a1', icon: 'signature', tone: 'info', title: 'Maya filed your 2026 return', body: '$11,240 is due Apr 15.', when: 'Mar 28', href: '#tax' },
+        { id: 'a2', icon: 'calendar-dot', tone: 'warning', title: '$22,911 due Apr 15', body: 'Your balance due plus your first 2027 payment.', when: 'Apr 1', href: '#tax' },
+      ],
+    },
+    year2: {
+      today: '2027-05-10', taxYear: 2027, taxBalance: 11900, setAside: 0.25,
+      priorYear: { year: 2026, totalTax: 42440, agi: 186900 },
+      quarters: q2027.map(q => q.q === 'Q1' ? { ...q, paid: '2027-04-14', amount: 11671 } : q),
+      outlook: null,
+      history: [
+        { date: '2027-03-28', who: 'Relay', label: 'Safe harbor', amount: 11671, note: '110% of your 2026 tax ($42,440) ÷ 4. Your 2026 AGI passed $150,000.' },
+        { date: '2026-11-02', who: 'Relay', label: 'Safe harbor', amount: 7800, note: '100% of your 2025 tax ($31,200) ÷ 4' },
+      ],
+      notifications: [{ id: 'y1', icon: 'check-circle', tone: 'success', title: 'Q1 2027 payment found', body: '$11,671 to the IRS. You’re on track for Jun 15.', when: 'Apr 14', href: '#tax' }],
+      lastViewed: 'May 2',
+    },
+    cpanew: { portalInvite: true, thread: [], unread: { owner: 0, cpa: 0 }, requests: [] },
+  };
+
+  const pick = new URLSearchParams(location.search).get('s') || 'short';
+  const s = { ...base, ...(scenarios[pick] || {}) };
+
+  return {
+    scenario: scenarios[pick] ? pick : 'short',
+    owner, cpa, s,
+    accounts: [
+      { id: 'operating', name: 'Operating', last4: '4410', role: 'Income lands here' },
+      { id: 'tax', name: 'Tax', last4: '2291', role: 'Profit First' },
+      { id: 'owner', name: 'Owner’s Comp', last4: '7718', role: 'Profit First', balance: 12400 },
+      { id: 'profit', name: 'Profit', last4: '3305', role: 'Profit First', balance: 9850 },
+      { id: 'opex', name: 'OpEx', last4: '5521', role: 'Profit First', balance: 14320 },
+    ],
+    questions: [
+      { id: 'q1', date: 'Nov 21', merchant: 'Apple Store', amount: 2480, ask: 'Is this equipment for the business?', hint: 'Maya decides how equipment is treated. Flagging it now saves a question later.', options: ['Yes, business equipment', 'Business supplies', 'Personal'] },
+      { id: 'q2', date: 'Nov 18', merchant: 'Transfer to Sam Ortiz ••8812', amount: 4000, ask: 'Did you pay yourself?', hint: 'Owner pay isn’t a business expense, so Maya tracks it separately.', options: ['Yes, I paid myself', 'Expense reimbursement', 'Something else'] },
+      { id: 'q3', date: 'Nov 14', merchant: 'Delta Air Lines', amount: 642, ask: 'Was this trip for a client?', hint: '', options: ['Client trip', 'Conference', 'Personal'] },
+      { id: 'q4', date: 'Nov 9', merchant: 'Whole Foods', amount: 86.4, ask: 'Business or personal?', hint: '', options: ['Client meeting', 'Office supplies', 'Personal'] },
+    ],
+    booksTotal: 1286,
+    contractors: [
+      { name: 'Lena Brooks', role: 'Illustrator', paid: 14200, method: 'ACH', w9: 'received', type: 'Individual' },
+      { name: 'Kofi Mensah', role: 'Web developer', paid: 9600, method: 'ACH', w9: 'missing', type: 'Individual' },
+      { name: 'Ana Ruiz', role: 'Copywriter', paid: 1850, method: 'ACH', w9: 'received', type: 'Individual' },
+      { name: 'Pixel Print Co.', role: 'Print vendor', paid: 3400, method: 'ACH', w9: 'received', type: 'C corporation' },
+      { name: 'Upwork freelancers', role: '4 people', paid: 5120, method: 'Card', w9: 'n/a', type: 'Paid by card' },
+    ],
+    partners: [
+      { firm: 'Northside Tax Co.', who: 'Maya Chen, CPA', focus: 'Creative studios, agencies', reply: 'Replies within 1 business day', clients: 'Works with 140 Relay businesses', fee: 'From $650 · Schedule C' },
+      { firm: 'Harbor & Pine Accounting', who: 'Luis Ferreira, EA', focus: 'Trades, contractors', reply: 'Replies within 2 business days', clients: 'Works with 90 Relay businesses', fee: 'From $500 · Schedule C' },
+      { firm: 'Ledgerlight CPAs', who: 'Priya Natarajan, CPA', focus: 'Single-member LLCs, S-corps', reply: 'Replies same day', clients: 'Works with 210 Relay businesses', fee: 'From $900 · Schedule C or 1120-S' },
+    ],
+    otherThreads: {
+      bright: { unread: 1, msgs: [{ from: 'owner', text: 'Hi Maya, December is always slow for us. Can we lower the Jan 15 payment?', at: 'Nov 27' }] },
+      juno: { unread: 0, msgs: [{ from: 'cpa', text: 'Your Q4 payment came through. You’re all set until April.', at: 'Nov 18' }, { from: 'owner', text: 'Amazing, thank you!', at: 'Nov 18' }] },
+    },
+    clients: [
+      { id: 'fernwood', name: 'Fernwood Landscape', owner: 'Dev Patel', entity: '1120-S', pkg: 0.9, q4: 'covered', q4note: 'Covered', target: 'You', open: 1 },
+      { id: 'bright', name: 'Bright Lane Bakery', owner: 'Rosa Lin', entity: 'Schedule C', pkg: 0.41, q4: 'short', q4note: 'Short $3,200', target: 'Relay safe harbor', open: 14 },
+      { id: 'kestrel', name: 'Kestrel Physio', owner: 'Amir Haddad', entity: '1065', pkg: 0.85, q4: 'covered', q4note: 'Covered', target: 'You', open: 2 },
+      { id: 'juno', name: 'Juno Photo', owner: 'Jordan Lee', entity: 'Schedule C', pkg: 0.58, q4: 'paid', q4note: 'Paid early', target: 'Relay safe harbor', open: 6 },
+    ],
+  };
+})();
