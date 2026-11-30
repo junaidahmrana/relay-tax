@@ -4,6 +4,14 @@ Open-call submission for Relay (closes Dec 20, 2026). It answers the form questi
 
 **Live prototype: [https://junaidahmrana.github.io/relay-tax/prototype/](https://junaidahmrana.github.io/relay-tax/prototype/)**. Opens in any browser; nothing to install.
 
+## Business model
+**Relay Tax is included with Relay at no extra cost.** The partner-firm directory is free for firms.
+- **For Relay:** retention and deposits. The Tax account holds money all year, and owners who trust Relay with taxes are less likely to switch banks.
+- **For partner firms:** clients arrive organized, which cuts their cost per return. That’s why they join, not referral fees.
+- **For owners:** nothing new to buy, and no conflict of interest in the target Relay shows.
+
+This is still a hypothesis. The research plan should test whether the Tax account measurably raises deposits and retention.
+
 | Path | What it is |
 |---|---|
 | `prototype/` | Clickable prototype built on Relay’s Telegraph design system. `STATES.md` maps every state; `history/` keeps a before/after record of every change |
@@ -64,10 +72,4 @@ Owners can see and limit what their CPA does, switch CPAs, or remove access. CPA
 
 **Still out of scope:** states other than Massachusetts (same pattern, different agency and due dates), payroll providers other than the simulated Gusto connection, and filing the forms themselves (the CPA files).
 
-## Business model
-**Relay Tax is included with Relay at no extra cost.** The partner-firm directory is free for firms.
-- **For Relay:** retention and deposits. The Tax account holds money all year, and owners who trust Relay with taxes are less likely to switch banks.
-- **For partner firms:** clients arrive organized, which cuts their cost per return. That’s why they join, not referral fees.
-- **For owners:** nothing new to buy, and no conflict of interest in the target Relay shows.
 
-This is still a hypothesis. The research plan should test whether the Tax account measurably raises deposits and retention.
